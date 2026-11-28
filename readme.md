@@ -1,0 +1,38 @@
+# kStack
+
+The skills I actually use in Claude Code and T3 Code, pulled out of `~/.claude/skills` so they live in git instead of on one laptop.
+
+I picked them by counting calls across about 800 of my own Claude Code sessions. Skills I wrote once and never called stayed out.
+
+Most of these exist because I'm a junior engineer and long walls of agent text don't land for me. So half the stack makes answers shorter and plainer, or draws them. The other half gets several models to argue before anything reaches me.
+
+## Install
+
+```bash
+npx skills add KokoMilev/kstack
+```
+
+Add `--global` to install across projects, or `--skill plain-talk` to pick one skill.
+
+`excalidraw-png` needs one extra step. Run `npm install` in its folder, then `npx playwright install chromium`. The render script looks for the Mac arm64 Chromium build, so it only works on Apple Silicon for now.
+
+## Skills
+
+| Skill | Calls | What it does |
+| --- | --- | --- |
+| [plain-talk](skills/plain-talk/SKILL.md) | 221 | Explain something in Simplified Technical English, gist first, with a diagram when a flow fits. |
+| [council](skills/council/SKILL.md) | 93 | Send a plan, a diff or a question to reviewers on different models, in rounds, until they score it 9 or higher. |
+| [excalidraw-png](skills/excalidraw-png/SKILL.md) | 82 | Draw the topic as an Excalidraw diagram, render it to a PNG, check it, and embed it in the reply. |
+| [bro](skills/bro/SKILL.md) | 28 | Restate the last answer in plain words. |
+| [pr-debate](skills/pr-debate/SKILL.md) | 20 | Review a PR with a reviewer, a skeptic and a judge on three different models. Only the comments the judge keeps reach me. |
+| [resolving-merge-conflicts](skills/resolving-merge-conflicts/SKILL.md) | 6 | Resolve a merge or rebase conflict by reading why each side changed, then run the checks. |
+| [show-me-excalidraw](skills/show-me-excalidraw/SKILL.md) | 4 | Draw one diagram inline through the Excalidraw MCP connector. `excalidraw-png` uses its style rules. |
+| [unslop](skills/unslop/SKILL.md) | 2 | Cut AI tells from prose. The call count is low because my global `CLAUDE.md` applies it to every answer. |
+
+`council` and `pr-debate` start delegates through T3 Code's `delegate_task`, so they need T3 Code and its `t3-code` MCP server.
+
+## Credit
+
+A lot of this started from [bStack](https://github.com/0xr3ngar/bstack). `bro` and `unslop` began as copies of its skills, and `council` began as an early version of its `swarm`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Fork it and rewrite whatever annoys you.

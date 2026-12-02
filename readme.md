@@ -25,11 +25,12 @@ Add `--global` to install across projects, or `--skill plain-talk` to pick one s
 | [excalidraw-png](skills/excalidraw-png/SKILL.md) | 82 | Draw the topic as an Excalidraw diagram, render it to a PNG, check it, and embed it in the reply. |
 | [bro](skills/bro/SKILL.md) | 28 | Restate the last answer in plain words. |
 | [pr-debate](skills/pr-debate/SKILL.md) | 20 | Review a PR with a reviewer, a skeptic and a judge on three different models. Only the comments the judge keeps reach me. |
+| [review-debate](skills/review-debate/SKILL.md) | new | Review a PR with the council, then have the members argue over each other's comments. Only the ones that hold up against the code reach me, with draft comments and the diffs I expect. |
 | [resolving-merge-conflicts](skills/resolving-merge-conflicts/SKILL.md) | 6 | Resolve a merge or rebase conflict by reading why each side changed, then run the checks. |
 | [show-me-excalidraw](skills/show-me-excalidraw/SKILL.md) | 4 | Draw one diagram inline through the Excalidraw MCP connector. `excalidraw-png` uses its style rules. |
 | [unslop](skills/unslop/SKILL.md) | 2 | Cut AI tells from prose. The call count is low because my global `CLAUDE.md` applies it to every answer. |
 
-`council` and `pr-debate` start delegates through T3 Code's `delegate_task`, so they need T3 Code and its `t3-code` MCP server.
+`council`, `pr-debate` and `review-debate` start delegates through T3 Code's `delegate_task`, so they need T3 Code and its `t3-code` MCP server.
 
 ## Credit
 

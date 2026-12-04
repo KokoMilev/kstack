@@ -1,6 +1,6 @@
 ---
 name: review-debate
-description: "Review a PR with a council of models that review in parallel, then argue over each other's comments until only the useful ones are left. Ends with a plain-talk report, draft comments and the expected diffs. Use for /review-debate, 'debate this PR with the council', or a council review that should filter out noise."
+description: "Review a PR with a council of models that review in parallel, then argue over each other's comments until only the useful ones are left. Ends with a plain-talk report of what the PR changes, at most three draft comments and their expected diffs. Use for /review-debate, 'debate this PR with the council', or a council review that should filter out noise."
 disable-model-invocation: true
 ---
 
@@ -43,13 +43,18 @@ Start one delegate per member in parallel with `delegate_task`. Report: `round-1
 
 Each reviewer:
 
-1. Lists comments with ids `<member>-1`, `<member>-2`, and so on. Each has a `path:line`, the defect, and a concrete failure (input or state, then the wrong result) or a quoted repo rule. Code that does not do what the description promises counts.
-2. Gives each comment a severity: blocking, low or nit.
-3. Says whether it agrees with each open review thread and each user point, with evidence.
-4. Says which comments are about code the PR did not change. Those are pre-existing.
-5. Gives a score out of 10. 10 means no comments. It says in one line what cost the points.
+1. Lists comments with ids `<member>-1`, `<member>-2`, and so on. Each has a `path:line`, the defect, and a concrete failure: the input or state, the wrong result, and who notices. Code or shipped docs that do not do what the description promises count. A quoted repo rule counts only when it is about code or shipped docs.
+2. Does not raise these as comments: the PR title or body, missing screenshots or evidence, a missing test with no failing case behind it, naming, style, or a cost with no failure. It may list them in one "Minor" line at the end, at most three items.
+3. Gives each comment a severity:
+   - `blocking`: a wrong result in normal use, or data loss. I would hold the merge.
+   - `should fix`: a wrong result under a named, realistic condition. I want it fixed in this PR.
+   - `nit`: nobody would notice the difference in production.
+4. Says whether it agrees with each open review thread and each user point, with evidence.
+5. Lists defects in code the PR did not change under "Ticket candidates", not as comments.
 
-When all reports arrive, merge them into `comments.md`. Join duplicates into one id (C1, C2, and so on) and note which members raised each one. Keep each member's original severity.
+Zero comments is a complete review.
+
+When all reports arrive, merge them into `comments.md`. Join comments that describe the same failure and need the same fix into one id (C1, C2, and so on). Keep distinct failures separate even on the same line. Note which members raised each one and their severity.
 
 ## Round 2: cross-examine
 
@@ -58,16 +63,17 @@ Start one fresh delegate per member in parallel with `comments.md` and every rou
 Each member rules on every comment it did not raise, and may restate its own:
 
 - `keep`: the defect is real and this PR should fix it.
-- `drop`: give the reason. Wrong when checked against the code, handled elsewhere, speculative input, a style preference with no quoted rule, pre-existing, or out of scope.
+- `drop`: give the reason. Wrong when checked against the code, handled elsewhere, speculative input, a style preference with no quoted rule, pre-existing, out of scope, or not worth a comment (true, but a nit, a PR body point or a test gap).
 - `downgrade`: real, but a lower severity. Say which.
 
-It must check the code before it argues. It concedes when it finds no real counterargument. It may add at most one comment that every member missed.
+A true comment is not enough to keep. Say what breaks if the author ignores it. It must check the code before it argues. It concedes when it finds no real counterargument. It may add at most one comment that every member missed, only if it is `blocking` or `should fix`, because nobody cross-examines it.
 
 ## Ruling
 
-After round 2, rule on every comment yourself by reading the code. Do not count votes. Write `ruling.md` with one line per comment: `keep`, `drop` or `unsure`, and the reason.
+After round 2, rule on every comment yourself by reading the code. Do not count votes. Write `ruling.md` with one line per comment: `keep`, `minor`, `drop` or `unsure`, and the reason.
 
-- Keep a comment only if it names a real failure, a quoted repo rule, or a broken promise in the description, and the arguments against it fail when checked against the code.
+- Keep a comment only if it names a real failure in code or shipped docs that this PR changed, and the arguments against it fail when checked against the code. Give each kept comment your own severity.
+- Mark `minor` anything true that does not meet that bar: nits, PR body points, test gaps. Minor items are not comments.
 - Drop a pre-existing defect from the PR review. List it as a ticket candidate instead.
 - Drop a comment that only an unrealistic input triggers, such as a field named after an internal sentinel.
 - Mark `unsure` only when the code cannot settle it. Say what evidence would.
@@ -78,23 +84,34 @@ Run it only if `unsure` comments remain. Start one fresh delegate per member wit
 
 ## Output
 
-Write the final reply with the `plain-talk` skill (`~/.claude/skills/plain-talk/SKILL.md`). Draw the diagram with `excalidraw-png`: one box per member with its score and what cost the points, arrows to the comments that survived.
+Write the final reply with the `plain-talk` skill (`~/.claude/skills/plain-talk/SKILL.md`). Show the PR, not the council: no scores, no per-member sections, no member ids or C ids. Number the shown comments 1, 2, 3.
 
-Give the user, in this order:
+The verdict comes from the ruling. Any `blocking` comment: request changes. Only `should fix`: approve after fixes. Nothing kept: approve. Use "do not merge" only when the approach itself is wrong.
 
-1. The verdict in one or two sentences: "approve", "request changes" or "do not merge". A score below 9 from any member means not approved, even when nothing blocks.
-2. Per member: its score, what cost the points, and which of its comments the council dropped and why.
-3. The kept comments, worst first. For each:
-   - Where to post it: `path:line`, or "reply in the existing thread" when a bot or a person already opened one there, or "general PR comment".
+### Diagram
+
+Draw one diagram of the PR's change with `excalidraw-png`. Never draw members, scores or comment lists.
+
+- Top row: the flow or structure before. Bottom row: after. Use real names from the code. Give changed boxes a darker fill. At most 9 boxes.
+- Pin each shown comment as a small numbered circle on the box it affects. No arrows from comments. A comment about docs or text gets no pin.
+
+Draw no diagram when the PR changes no flow and no structure, such as a rename, a docs change, a config value or a fix inside one function. Test: if you cannot name three steps or parts the PR adds, removes or reconnects, skip it.
+
+### Reply order
+
+1. **Gist.** One sentence on what the PR does, one on the verdict.
+2. **What the PR does.** Two to four lines, before then after, and the diagram.
+3. **Comments to post.** At most 3, worst first. Never cut a `blocking` comment to fit the cap. Give each one:
+   - A plain title and the severity.
+   - What goes wrong: the trigger, the result, and who notices. Two sentences.
+   - Where to post it: `path:line`, "reply in the existing thread" when a bot or a person already opened one there, or "general PR comment".
    - A draft in the user's voice: one or two sentences, casual, first person. Phrase it as a question when it rests on the author's intent.
-   - The diff you expect the author to push. No diff for a comment that asks for process, such as a rebase or screenshots.
-4. One line per dropped comment with the reason, so the user can restore one.
-5. Ticket candidates: pre-existing defects found on the way.
-6. The score table:
+   - The diff you expect the author to push, when it is short. Otherwise name the change in one line.
+   - After the fix: one sentence on the new behavior.
+4. **After you resolve them.** One or two sentences on the state of the PR and the verdict then.
+5. **Not shown.** One line with counts and the path to `ruling.md`, for example "Not shown: 3 minor, 4 dropped, reasons in `<path>/ruling.md`. Say 'show minor' to see them." Add one line for ticket candidates when there are any.
+6. **Council.** One line: members, effort, comments raised and comments kept.
 
-   ```markdown
-   | Member | Round 1 score | Comments raised | Comments kept |
-   | --- | --- | --- | --- |
-   ```
+Keep the reply without diffs to about 40 lines.
 
 Post nothing to the PR. The user decides what to post.

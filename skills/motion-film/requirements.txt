@@ -1,0 +1,12 @@
+# Python 3.12. setup.sh installs these into .venv with uv.
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+pillow==13.0.0
+# Voice-over (Kokoro) and the sound check (Whisper). Both download their model on first use.
+kokoro==0.9.4
+misaki[en]==0.9.4
+# Kokoro loads this spaCy model and tries to pip-install it at runtime, which fails in a uv venv.
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+espeakng-loader==0.2.4
+faster-whisper==1.2.1

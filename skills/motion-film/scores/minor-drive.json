@@ -1,0 +1,9 @@
+{
+ "name": "Minor drive",
+ "mood": "Tense, then resolved. A film that starts with a pain point (a slow manual task, an error) and shows the fix.",
+ "bpm": 112, "key": "A", "mode": "minor",
+ "phrases": [["i", "VI", "III", "VII"], ["iv", "VI", "VII", "i"]],
+ "arp": [0, 3, 2, 3, 1, 3, 2, 3, 0, 3, 2, 1, 2, 3, 1, 3],
+ "drums": "four", "pad_cutoff": 1500,
+ "layers": {"pad": 0.9, "arp": 1.1, "bass": 1.2, "drums": 1.0, "fast_hats": 1.0, "bell": 0.7}
+}

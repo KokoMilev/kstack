@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Reports</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 15px/1.4 system-ui, sans-serif; background: #f4f5f7; color: #1b2230; height: 100vh; }
+  header { height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 28px; background: #fff; border-bottom: 1px solid #e3e6eb; }
+  header b { font-size: 18px; }
+  header span { color: #6b7686; }
+  main { padding: 36px 28px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  h1 { font-size: 26px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; }
+  .primary { background: #2f6bff; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(3, 320px); gap: 18px; }
+  .card { background: #fff; border: 1px solid #e3e6eb; border-radius: 12px; padding: 18px; min-height: 150px; }
+  .card h2 { font-size: 17px; margin-bottom: 6px; }
+  .card p { color: #6b7686; }
+  .bar { height: 8px; border-radius: 4px; background: #e8ebf0; margin-top: 18px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #2f6bff; transition: width 0.3s; }
+  .pill { display: inline-block; margin-top: 14px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .pill.run { background: #e7eeff; color: #2f6bff; }
+  .pill.ok { background: #e3f6ec; color: #13834f; }
+  .empty { border: 2px dashed #d5d9e0; background: none; display: grid; place-items: center; color: #8a94a3; }
+  dialog { margin: auto; border: 0; border-radius: 14px; padding: 26px; width: 440px; box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.4); }
+  dialog::backdrop { background: rgb(20 26 38 / 0.35); }
+  dialog h2 { font-size: 20px; margin-bottom: 16px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #cfd5de; border-radius: 8px; }
+  .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  .ghost { background: #eef0f3; color: #1b2230; }
+</style>
+</head>
+<body>
+<header><b>Acme Reports</b><span>Made-up app for the motion-film example</span></header>
+<main>
+  <div class="top"><h1>Reports</h1><button class="primary" id="new">New report</button></div>
+  <div class="grid" id="grid"><div class="card empty" id="empty">No reports yet</div></div>
+</main>
+<dialog id="dlg">
+  <h2>New report</h2>
+  <label for="name">Name</label>
+  <input id="name" placeholder="For example Q3 revenue" autocomplete="off">
+  <div class="foot"><button class="ghost" id="cancel">Cancel</button><button class="primary" id="create">Create report</button></div>
+</dialog>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // The job length can be shortened for tests: index.html?seconds=8
+  const seconds = Number(new URLSearchParams(location.search).get('seconds') ?? 20);
+  $('new').onclick = () => { $('name').value = ''; $('dlg').showModal(); $('name').focus(); };
+  $('cancel').onclick = () => $('dlg').close();
+  $('create').onclick = () => {
+    const name = $('name').value.trim() || 'Untitled';
+    $('dlg').close();
+    $('empty').remove();
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'report';
+    card.innerHTML = '<h2></h2><p>Collecting data from 4 sources</p><div class="bar"><i></i></div><span class="pill run">Building</span>';
+    card.querySelector('h2').textContent = name;
+    $('grid').prepend(card);
+    const started = Date.now();
+    const timer = setInterval(() => {
+      const p = Math.min(1, (Date.now() - started) / (seconds * 1000));
+      card.querySelector('.bar i').style.width = `${(p * 100).toFixed(1)}%`;
+      card.querySelector('p').textContent = p < 0.5 ? 'Collecting data from 4 sources' : p < 1 ? 'Drawing 6 charts' : '6 charts, 2 tables';
+      if (p >= 1) {
+        clearInterval(timer);
+        const pill = card.querySelector('.pill');
+        pill.className = 'pill ok';
+        pill.textContent = 'Ready';
+        card.querySelector('.bar').remove();
+        const open = document.createElement('button');
+        open.className = 'primary';
+        open.id = 'open';
+        open.textContent = 'Open';
+        open.style.cssText = 'display:block;margin-top:14px';
+        card.append(open);
+      }
+    }, 200);
+  };
+</script>
+</body>
+</html>

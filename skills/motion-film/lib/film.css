@@ -1,0 +1,139 @@
+:root {
+  --ink: #0b0f17;
+  --ink-2: #121926;
+  --card: #182132;
+  --line: #243047;
+  --text: #eef2f7;
+  --text-2: #a6b0c0;
+  --text-3: #6f7a8c;
+  /* A film's theme.css overrides these. --accent is the brand colour, --accent-ink the type on it, --glow-2 the second stage light. */
+  --accent: #fa4616;
+  --accent-ink: #2a0d03;
+  --glow-2: #7a80ff;
+  --paper: #f5f6f8;
+  --font: Inter, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #05070b; color: var(--text); font-family: var(--font); overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+#viewport { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #05070b; }
+#fit { position: relative; flex: none; overflow: hidden; background: var(--ink); }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--ink); font-feature-settings: 'cv11', 'ss01'; }
+
+/* Stage light: two soft glows that drift with the film's clock. */
+.glow { position: absolute; border-radius: 50%; filter: blur(120px); will-change: transform; pointer-events: none; }
+.glow-a { width: 900px; height: 900px; left: -260px; top: 420px; background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.glow-b { width: 820px; height: 820px; right: -260px; top: -380px; background: color-mix(in srgb, var(--glow-2) 16%, transparent); }
+.grain { position: absolute; inset: 0; opacity: 0.5; pointer-events: none; background-image: radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px); background-size: 4px 4px; }
+
+.scene { position: absolute; inset: 0; }
+
+/* Browser window: the bar stays put, the page zooms inside the viewport. */
+.device { position: absolute; border-radius: 16px; background: #151c2a; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.16), 0 40px 90px -20px rgb(0 0 0 / 0.8), 0 0 140px -20px color-mix(in srgb, var(--accent) 34%, transparent); }
+.device-bar { position: relative; height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid rgb(255 255 255 / 0.07); }
+.device-bar i { width: 12px; height: 12px; border-radius: 50%; background: #3a465e; }
+.device-url { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); height: 28px; min-width: 520px; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; background: rgb(255 255 255 / 0.05); color: var(--text-2); font-size: 14px; font-weight: 450; letter-spacing: 0.005em; }
+.device-url svg { width: 13px; height: 13px; fill: none; stroke: var(--text-3); stroke-width: 2.2; }
+.device-view { position: relative; overflow: hidden; border-radius: 0 0 16px 16px; background: var(--ink); }
+.screen { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; will-change: transform; }
+.layer { position: absolute; inset: 0; isolation: isolate; }
+.layer:nth-child(1) { z-index: 1; }
+.layer:nth-child(2) { z-index: 2; }
+.layer:nth-child(3) { z-index: 3; }
+.shot { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; display: block; }
+.cursor { position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -4px 0 0 -6px; transform-origin: 6px 4px; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.5)); z-index: 6; }
+.cursor svg { width: 100%; height: 100%; display: block; }
+.ripple { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%; border: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); z-index: 5; }
+.ring { position: absolute; border: 2.5px solid var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent), 0 0 28px color-mix(in srgb, var(--accent) 50%, transparent); }
+.spot { position: absolute; box-shadow: 0 0 0 3000px rgb(5 8 13 / var(--dim, 0.6)); }
+
+/* Left column: the one thing each beat says. */
+.say { position: absolute; left: 88px; top: 150px; width: 400px; }
+.say-step { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; font-size: 21px; font-weight: 600; color: var(--accent); letter-spacing: -0.005em; }
+.say-step b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.say h2 { font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.036em; color: var(--text); }
+.say p { margin-top: 26px; font-size: 25px; line-height: 1.36; font-weight: 450; color: var(--text-2); letter-spacing: -0.008em; }
+.line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.line > span { display: block; will-change: transform; }
+
+/* The real duration of a long job, beside its speed-up. */
+.clock { position: absolute; left: 88px; top: 690px; width: 400px; }
+.clock-time { font-size: 104px; line-height: 1; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--text); }
+.clock-note { margin-top: 10px; display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 500; color: var(--text-2); }
+.clock-note b { padding: 5px 12px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: color-mix(in srgb, var(--accent) 60%, white); font-weight: 700; font-variant-numeric: tabular-nums; }
+.clock-bar { margin-top: 18px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.clock-bar i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* Chapter rail: one chevron segment per chapter. */
+.rail { position: absolute; left: 88px; right: 88px; bottom: 34px; height: 46px; display: flex; }
+.rail-seg { position: relative; flex: 1; margin-right: -14px; padding-left: 34px; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; color: var(--text-3); background: var(--ink-2); clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%); cursor: pointer; }
+.rail-seg:first-child { clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); padding-left: 22px; border-radius: 10px 0 0 10px; }
+.rail-seg:last-child { margin-right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 20px 50%); border-radius: 0 10px 10px 0; }
+.rail-seg .fill { position: absolute; inset: 0; background: var(--accent); opacity: 0; }
+.rail-seg.now .fill { opacity: 1; }
+.rail-seg .fill::after { content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: rgb(11 15 23 / 0.38); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.rail-seg span { position: relative; }
+.rail-seg em { position: relative; font-style: normal; font-variant-numeric: tabular-nums; opacity: 0.7; }
+.rail-seg.done { color: var(--text-2); }
+.rail-seg.now { color: #fff; }
+.rail-seg:hover { filter: brightness(1.25); }
+
+/* Chevron wipe between chapters. */
+.wipe { position: absolute; top: -40px; left: 0; width: 2420px; height: 1160px; clip-path: polygon(0 0, calc(100% - 250px) 0, 100% 50%, calc(100% - 250px) 100%, 0 100%, 250px 50%); will-change: transform; pointer-events: none; }
+.wipe-a { background: var(--accent); }
+.wipe-b { background: var(--ink); }
+
+/* Title cards: full-bleed accent colour with ink type. */
+.card-accent { background: var(--accent); color: var(--accent-ink); }
+.brandline { position: absolute; left: 120px; top: 110px; display: flex; align-items: center; gap: 22px; font-size: 27px; font-weight: 600; letter-spacing: -0.01em; }
+.brandline svg { height: 40px; width: auto; display: block; }
+.brandline i { width: 1.5px; height: 34px; background: currentColor; opacity: 0.35; }
+.title { position: absolute; left: 120px; top: 300px; font-size: 168px; line-height: 0.93; font-weight: 800; letter-spacing: -0.052em; word-spacing: 0.07em; }
+.title-sub { position: absolute; left: 126px; top: 800px; width: 860px; font-size: 40px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; }
+
+/* Labels that point at something on the screen. */
+.tag { position: absolute; left: 0; top: 0; padding: 12px 18px; border-radius: 12px; background: var(--paper); color: #16202e; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 18px 40px -10px rgb(0 0 0 / 0.7); will-change: transform; }
+.tag small { display: block; margin-top: 2px; font-size: 17px; font-weight: 500; color: #4a5566; letter-spacing: -0.005em; }
+.tag::before { content: ''; position: absolute; width: 16px; height: 16px; background: var(--paper); transform: rotate(45deg); }
+.tag.left::before { right: -7px; top: 50%; margin-top: -8px; }
+.tag.right::before { left: -7px; top: 50%; margin-top: -8px; }
+.tag.up::before { left: 50%; bottom: -7px; margin-left: -8px; }
+.tag.down::before { left: 50%; top: -7px; margin-left: -8px; }
+
+/* Full captions of the voice-over. */
+.caption { position: absolute; left: 50%; bottom: 96px; max-width: 1180px; transform: translateX(-50%); padding: 10px 20px; border-radius: 10px; background: rgb(5 8 13 / 0.82); color: #fff; font-size: 27px; line-height: 1.3; font-weight: 500; text-align: center; letter-spacing: -0.01em; }
+.caption:empty { display: none; }
+body.no-cc .caption { display: none; }
+
+/* Player controls sit under the picture, so the film's own chapter rail stays clickable. */
+#poster { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(5 8 13 / 0.34); cursor: pointer; transition: opacity 0.35s; }
+#poster.gone { opacity: 0; pointer-events: none; }
+#poster button { display: flex; align-items: center; gap: 0.9em; padding: 1.1em 1.7em 1.1em 1.4em; border-radius: 999px; background: var(--ink); color: #fff; font-size: clamp(15px, 1.5vw, 22px); font-weight: 700; letter-spacing: -0.01em; box-shadow: 0 20px 50px -10px rgb(0 0 0 / 0.6); }
+#poster button svg { width: 1.3em; height: 1.3em; fill: var(--accent); }
+#poster small { display: block; font-weight: 500; opacity: 0.8; font-size: 0.78em; }
+#bar { flex: none; width: 100%; max-width: 1920px; height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); }
+#bar button { display: grid; place-items: center; height: 32px; min-width: 32px; padding: 0 9px; border-radius: 8px; color: var(--text); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+#bar button:hover { background: rgb(255 255 255 / 0.1); }
+#bar button:focus-visible, .rail-seg:focus-visible, #poster button:focus-visible, #scrub:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#bar button[aria-pressed='false'] { color: var(--text-3); }
+#bar button[aria-pressed='true'] { background: rgb(255 255 255 / 0.08); }
+#bar button svg { width: 18px; height: 18px; fill: currentColor; }
+#time { font-variant-numeric: tabular-nums; min-width: 84px; }
+#scrub { position: relative; flex: 1; height: 20px; cursor: pointer; }
+#scrub::before { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.18); }
+#scrub i { position: absolute; left: 0; top: 8px; height: 4px; width: 100%; border-radius: 2px; background: var(--accent); transform-origin: 0 50%; }
+#scrub b { position: absolute; top: 5px; width: 2px; height: 10px; background: rgb(5 8 13 / 0.9); }
+body.render #bar, body.render #poster { display: none; }
+body.render .rail-seg { cursor: default; }
+
+.cta { position: absolute; left: 126px; top: 836px; padding: 16px 28px; border-radius: 14px; background: var(--accent-ink); color: #fff; font-size: 32px; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; }
+.cta:hover { background: #000; }
+.cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 720px) { #bar #steps, #bar #voice { display: none; } }
+
+/* Only the chapter rail and the closing link take clicks. Everything else lets the click reach the stage, which plays or pauses. */
+#stage .scene, #stage .scene *, #stage .caption, #stage .glow, #stage .grain { pointer-events: none; }
+#stage .rail-seg, #stage .cta { pointer-events: auto; }

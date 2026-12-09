@@ -1,0 +1,8 @@
+{
+ "name": "Quiet bed",
+ "mood": "Almost no rhythm. For a serious or technical audience, or when the voice carries everything.",
+ "bpm": 72, "key": "C", "mode": "major",
+ "phrases": [["I", "iii", "vi", "IV"], ["ii", "IV", "V", "I"]],
+ "drums": "none", "pad_cutoff": 900,
+ "layers": {"pad": 1.2, "arp": 0.55, "bass": 0.6, "drums": 0.0, "fast_hats": 0.5, "bell": 0.9}
+}

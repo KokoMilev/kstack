@@ -1,0 +1,6 @@
+/* This film's colours and anything only this film draws. lib/film.css holds the rest. */
+:root {
+  --accent: #2f6bff;
+  --accent-ink: #06122e;
+  --glow-2: #19c39a;
+}

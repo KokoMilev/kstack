@@ -16,6 +16,8 @@ Add `--global` to install across projects, or `--skill plain-talk` to pick one s
 
 `excalidraw-png` needs one extra step. Run `npm install` in its folder, then `npx playwright install chromium`. The render script looks for the Mac arm64 Chromium build, so it only works on Apple Silicon for now.
 
+`motion-film` needs Node 20+, ffmpeg and uv. Run its `setup.sh` once. It installs Chromium and a Python 3.12 venv with the voice and speech models, about 1 GB.
+
 ## Skills
 
 | Skill | Calls | What it does |
@@ -27,6 +29,7 @@ Add `--global` to install across projects, or `--skill plain-talk` to pick one s
 | [pr-debate](skills/pr-debate/SKILL.md) | 20 | Review a PR with a reviewer, a skeptic and a judge on three different models. Only the comments the judge keeps reach me. |
 | [resolving-merge-conflicts](skills/resolving-merge-conflicts/SKILL.md) | 6 | Resolve a merge or rebase conflict by reading why each side changed, then run the checks. |
 | [show-me-excalidraw](skills/show-me-excalidraw/SKILL.md) | 4 | Draw one diagram inline through the Excalidraw MCP connector. `excalidraw-png` uses its style rules. |
+| [motion-film](skills/motion-film/SKILL.md) | new | Make a narrated film of a real web app, with a score picked by ear, sound effects and time-lapses of long waits. You get one offline HTML page and an MP4 from the same timeline. |
 | [unslop](skills/unslop/SKILL.md) | 2 | Cut AI tells from prose. The call count is low because my global `CLAUDE.md` applies it to every answer. |
 
 `council` and `pr-debate` start delegates through T3 Code's `delegate_task`, so they need T3 Code and its `t3-code` MCP server.

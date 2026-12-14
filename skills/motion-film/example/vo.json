@@ -1,0 +1,7 @@
+[
+ { "id": "intro", "text": "Here is how you build a report in Acme Reports." },
+ { "id": "new", "text": "Click New report and give it a name." },
+ { "id": "building", "text": "It collects the data and draws the charts. You can watch it, or go do something else." },
+ { "id": "ready", "text": "When the card turns green, the report is ready to open." },
+ { "id": "outro", "text": "That's it. One click, one name, one report." }
+]

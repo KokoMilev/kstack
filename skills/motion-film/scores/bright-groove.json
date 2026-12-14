@@ -1,0 +1,8 @@
+{
+ "name": "Bright groove",
+ "mood": "Upbeat and confident. A product walkthrough for sales or a feature launch. The first film's song.",
+ "bpm": 100, "key": "D", "mode": "major",
+ "phrases": [["vi", "IV", "I", "V"], ["IV", "V", "vi", "I"]],
+ "drums": "four",
+ "layers": {"pad": 1.0, "arp": 1.0, "bass": 1.0, "drums": 1.0, "fast_hats": 1.0, "bell": 1.0}
+}

@@ -1,0 +1,9 @@
+{
+ "name": "Calm keys",
+ "mood": "Slow and warm. A how-to for users, onboarding, or anything a viewer follows step by step.",
+ "bpm": 80, "key": "F", "mode": "major",
+ "phrases": [["I", "vi", "IV", "V"], ["IV", "I", "ii", "V"]],
+ "arp": [0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 3, 1],
+ "drums": "half", "pad_cutoff": 1000,
+ "layers": {"pad": 1.15, "arp": 0.8, "bass": 0.8, "drums": 0.6, "fast_hats": 0.6, "bell": 1.1}
+}

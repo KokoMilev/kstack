@@ -1,18 +1,35 @@
 ---
 name: plain-talk
-description: Explain something to Kaloyan in ASD-STE100 Simplified Technical English plus unslop, with an Excalidraw PNG when a flow or structure fits. Use for /plain-talk, "explain this simply", "I don't get it", or when a reply would be a long block of text.
+description: Explain something simply with plain language, Excalidraw illustrations, or UI mockups. Use for /plain-talk, "explain this simply", "I don't get it", or when a reply would be a long block of text.
 ---
 
-Answer the current question so a reader who cannot read long text understands it fast.
+Help the reader grasp the answer at a glance. Lead with whichever communicates it best, a visual or a short explanation. Let the image stand alone when it answers the question. Use text alone when it works better.
 
-## Steps
+## Visual design
 
-1. Write the gist first. Use one to three sentences. Add a TLDR only when the reply is long.
-2. Decide if a diagram fits. A flow, a structure, a before and after, or a relationship between parts fits. A single fact or a short command does not.
-3. If a diagram fits, follow [excalidraw-png](../excalidraw-png/SKILL.md). Put two to five short lines under the image. Write only what the labels cannot show.
-4. If no diagram fits, write short text with the rules below.
-5. Add more detail only when the reader needs it to make a decision, do an action, or read the diagram. Keep that part short too.
-6. Check the reply against the rules below before you send it.
+Keep the recognizable hand-drawn Excalidraw look by default, including for UI sketches. Use handwritten labels and freehand strokes. Choose the composition, palette, illustrations, and level of detail freely. Start with the detail the reader needs to notice. These are ideas, not a template.
+
+- For UI, draw the relevant part of the screen with realistic controls, content, and state. Show where the action happens. Label invented designs as concepts.
+- For a bug, trace one example to the point where it goes wrong. Zoom in on the value that changed.
+- For a complex system, pair an overview with a close-up if one canvas would make the labels too small.
+
+Use typography, color, alignment, whitespace, and illustrations to direct attention. Draw the objects in the story when that makes the explanation clearer. Preserve exact interface labels and code names. Distinguish sample data from observed facts.
+
+## Render Excalidraw
+
+Use the [renderer](../excalidraw-png/render.mjs) directly. Set SKILLS_DIR to the directory containing both installed skills. Create the output directories and save each view as a JSON array of Excalidraw element skeletons. Start with `roughness: 1` and `fontFamily: 1` for a hand-drawn feel. Vary fills and line weights to guide the eye.
+
+```sh
+mkdir -p .context/excalidraw
+# Replace <slug> with the view name after writing the JSON.
+node "$SKILLS_DIR/excalidraw-png/render.mjs" ".context/excalidraw/<slug>.json" ".context/<slug>.png"
+```
+
+Inspect each PNG at chat size. Check that the drawing still looks like an Excalidraw sketch. Can the reader spot the answer and follow the visual without a paragraph of instructions? Fix unclear emphasis, clipped labels, missing symbols, and misplaced connectors. Render again after edits.
+
+Show each PNG inline with its absolute path, `![What the image shows](</absolute/path/to/.context/view.png>)`. Add only what the image leaves unanswered.
+
+The writing rules below apply to explanatory prose. They do not dictate the artwork or change literal labels.
 
 ## Text rules (ASD-STE100)
 

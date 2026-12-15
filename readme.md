@@ -12,7 +12,7 @@ Most of these exist because I'm a junior engineer and long walls of agent text d
 npx skills add KokoMilev/kstack
 ```
 
-Add `--global` to install across projects, or `--skill plain-talk` to pick one skill.
+Add `--global` to install across projects, or `--skill plain-talk unslop excalidraw-png` to install plain-talk with its dependencies.
 
 `excalidraw-png` needs one extra step. Run `npm install` in its folder, then `npx playwright install chromium`. The render script looks for the Mac arm64 Chromium build, so it only works on Apple Silicon for now.
 
@@ -22,7 +22,7 @@ Add `--global` to install across projects, or `--skill plain-talk` to pick one s
 
 | Skill | Calls | What it does |
 | --- | --- | --- |
-| [plain-talk](skills/plain-talk/SKILL.md) | 221 | Explain something in Simplified Technical English, gist first, with a diagram when a flow fits. |
+| [plain-talk](skills/plain-talk/SKILL.md) | 221 | Explain with plain language, hand-drawn Excalidraw diagrams, or UI sketches. |
 | [council](skills/council/SKILL.md) | 93 | Send a plan, a diff or a question to reviewers on different models, in rounds, until they score it 9 or higher. |
 | [excalidraw-png](skills/excalidraw-png/SKILL.md) | 82 | Draw the topic as an Excalidraw diagram, render it to a PNG, check it, and embed it in the reply. |
 | [bro](skills/bro/SKILL.md) | 28 | Restate the last answer in plain words. |

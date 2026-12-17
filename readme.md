@@ -30,12 +30,13 @@ Add `--global` to install across projects, or `--skill plain-talk unslop excalid
 | [resolving-merge-conflicts](skills/resolving-merge-conflicts/SKILL.md) | 6 | Resolve a merge or rebase conflict by reading why each side changed, then run the checks. |
 | [show-me-excalidraw](skills/show-me-excalidraw/SKILL.md) | 4 | Draw one diagram inline through the Excalidraw MCP connector. `excalidraw-png` uses its style rules. |
 | [motion-film](skills/motion-film/SKILL.md) | new | Make a narrated film of a real web app, with a score picked by ear, sound effects and time-lapses of long waits. You get one offline HTML page and an MP4 from the same timeline. |
+| [catch-up](skills/catch-up/SKILL.md) | new | Tell me where an old thread stands and whether the work still matters. It changes nothing until I say yes. |
 | [unslop](skills/unslop/SKILL.md) | 2 | Cut AI tells from prose. The call count is low because my global `CLAUDE.md` applies it to every answer. |
 
-`council` and `pr-debate` start delegates through T3 Code's `delegate_task`, so they need T3 Code and its `t3-code` MCP server.
+`council` and `pr-debate` start delegates through T3 Code's `delegate_task`, so they need T3 Code and its `t3-code` MCP server. `catch-up` also works outside T3 Code, but there it finds PRs only from the links and branch names in the thread and cannot settle the thread.
 
 ## Credit
 
-A lot of this started from [bStack](https://github.com/0xr3ngar/bstack). `bro` and `unslop` began as copies of its skills, and `council` began as an early version of its `swarm`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+A lot of this started from [bStack](https://github.com/0xr3ngar/bstack). `bro` and `unslop` began as copies of its skills, and `council` began as an early version of its `swarm`. `catch-up` is adapted from the skill of the same name in [tstack](https://github.com/t3dotgg/tstack). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Fork it and rewrite whatever annoys you.

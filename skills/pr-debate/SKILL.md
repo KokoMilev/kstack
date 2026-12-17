@@ -73,3 +73,5 @@ Give the user:
 5. Which model played each role.
 
 Post nothing to the PR. The user decides what to post.
+
+Write this final output with the [plain-talk](../plain-talk/SKILL.md) skill. Draw a diagram when the kept comment is a flow, such as a call chain.

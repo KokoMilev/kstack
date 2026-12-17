@@ -24,6 +24,7 @@ Add `--global` to install across projects, or `--skill plain-talk unslop excalid
 | --- | --- | --- |
 | [plain-talk](skills/plain-talk/SKILL.md) | 221 | Explain with plain language, hand-drawn Excalidraw diagrams, or UI sketches. |
 | [council](skills/council/SKILL.md) | 93 | Send a plan, a diff or a question to reviewers on different models, in rounds, until they score it 9 or higher. |
+| [opinion](skills/opinion/SKILL.md) | new | Ask the council members one question in a single round. No fixes, scores or repeat rounds. |
 | [excalidraw-png](skills/excalidraw-png/SKILL.md) | 82 | Draw the topic as an Excalidraw diagram, render it to a PNG, check it, and embed it in the reply. |
 | [bro](skills/bro/SKILL.md) | 28 | Restate the last answer in plain words. |
 | [pr-debate](skills/pr-debate/SKILL.md) | 20 | Review a PR with a reviewer, a skeptic and a judge on three different models. Only the comments the judge keeps reach me. |
@@ -33,7 +34,7 @@ Add `--global` to install across projects, or `--skill plain-talk unslop excalid
 | [catch-up](skills/catch-up/SKILL.md) | new | Tell me where an old thread stands and whether the work still matters. It changes nothing until I say yes. |
 | [unslop](skills/unslop/SKILL.md) | 2 | Cut AI tells from prose. The call count is low because my global `CLAUDE.md` applies it to every answer. |
 
-`council` and `pr-debate` start delegates through T3 Code's `delegate_task`, so they need T3 Code and its `t3-code` MCP server. `catch-up` also works outside T3 Code, but there it finds PRs only from the links and branch names in the thread and cannot settle the thread.
+`council`, `opinion` and `pr-debate` start delegates through T3 Code's `delegate_task`, so they need T3 Code and its `t3-code` MCP server. `catch-up` also works outside T3 Code, but there it finds PRs only from the links and branch names in the thread and cannot settle the thread.
 
 ## Credit
 

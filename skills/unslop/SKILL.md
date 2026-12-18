@@ -78,3 +78,16 @@ Removing patterns is half the job. Sterile, voiceless writing is just as obvious
 29. **Active voice.** Prefer it. Catch "is/are/was/were + past participle" and name the actor: "queries are validated" becomes "the compiler validates queries", "the file is parsed by the loader" becomes "the loader parses the file". Passive is fine only when the actor is unknown or genuinely doesn't matter.
 30. **Cut adverbs, or use a stronger verb.** "runs quickly" becomes "is fast" or the number. "significantly improves" becomes the measured delta. An adverb propping up a weak verb means the verb is wrong.
 31. **Prefer the plain word.** "utilize" becomes "use", "leverage" becomes "use", "facilitate" becomes "help", "numerous" becomes "many", "in the event that" becomes "if". The fancier synonym is rarely clearer.
+
+## Don't break meaning
+
+From ruudandriessen/rstack@59c8b31 unslop (MIT).
+
+- Keep qualifications that change the meaning. Shorter wording must not turn an estimate into a fact.
+- Never invent a source to replace a vague attribution. If none exists, flag the claim.
+- Keep complete sentences. Don't compress prose into fragments, arrows, or unexplained abbreviations.
+- Leave commands, paths, numbers, citations, direct quotes, and license text unchanged.
+
+## Examples
+
+For answers to Kaloyan, read `answer-examples.md` in this folder: bad and good pairs of the same answer.

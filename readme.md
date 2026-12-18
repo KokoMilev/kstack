@@ -40,6 +40,6 @@ Add `--global` to install across projects, or `--skill plain-talk unslop excalid
 
 ## Credit
 
-A lot of this started from [bStack](https://github.com/0xr3ngar/bstack). `bro` and `unslop` began as copies of its skills, and `council` began as an early version of its `swarm`. `catch-up` is adapted from the skill of the same name in [tstack](https://github.com/t3dotgg/tstack). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+A lot of this started from [bStack](https://github.com/0xr3ngar/bstack). `bro` and `unslop` began as copies of its skills, and `council` began as an early version of its `swarm`. `catch-up` is adapted from the skill of the same name in [tstack](https://github.com/t3dotgg/tstack). The "Don't break meaning" section of `unslop` comes from [rstack](https://github.com/ruudandriessen/rstack). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Fork it and rewrite whatever annoys you.

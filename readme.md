@@ -31,6 +31,7 @@ Add `--global` to install across projects, or `--skill plain-talk unslop excalid
 | [resolving-merge-conflicts](skills/resolving-merge-conflicts/SKILL.md) | 6 | Resolve a merge or rebase conflict by reading why each side changed, then run the checks. |
 | [show-me-excalidraw](skills/show-me-excalidraw/SKILL.md) | 4 | Draw one diagram inline through the Excalidraw MCP connector. `excalidraw-png` uses its style rules. |
 | [motion-film](skills/motion-film/SKILL.md) | new | Make a narrated film of a real web app, with a score picked by ear, sound effects and time-lapses of long waits. You get one offline HTML page and an MP4 from the same timeline. |
+| [premise-check](skills/premise-check/SKILL.md) | new | Find the one early design choice that makes a PR or plan bigger than its goal, and show the smaller version. |
 | [catch-up](skills/catch-up/SKILL.md) | new | Tell me where an old thread stands and whether the work still matters. It changes nothing until I say yes. |
 | [unslop](skills/unslop/SKILL.md) | 2 | Cut AI tells from prose. The call count is low because my global `CLAUDE.md` applies it to every answer. |
 

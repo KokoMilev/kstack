@@ -25,7 +25,7 @@ Use high effort when the user names members but no effort. If a model is unavail
    - `diff.patch`: the diff from the merge-base to the head.
    - `pr.md`: title, description, head SHA, base, merge-base, and the open review threads with their `path:line`.
 3. List the repo docs that hold the rules, such as `AGENTS.md`, `CONVENTIONS.md`, `REVIEWER.md` and `WRITING.md`.
-4. If the user raised their own points, save them to `user-points.md` with ids U1, U2, and so on.
+4. If the user raised their own points, save them to `user-points.md` with ids U1, U2, and so on. If they doubt the approach itself, run `premise-check` first and save its result as U1.
 5. Read the diff yourself while round 1 runs, so you can check findings when they arrive.
 
 Every delegate gets these rules:
@@ -84,7 +84,7 @@ Run it only if `unsure` comments remain. Start one fresh delegate per member wit
 
 ## Output
 
-Write the final reply with the `plain-talk` skill (`~/.claude/skills/plain-talk/SKILL.md`). Show the PR, not the council: no scores, no per-member sections, no member ids or C ids. Number the shown comments 1, 2, 3.
+Write the final reply with the [plain-talk](../plain-talk/SKILL.md) skill. Show the PR, not the council: no scores, no per-member sections, no member ids or C ids. Number the shown comments 1, 2, 3.
 
 The verdict comes from the ruling. Any `blocking` comment: request changes. Only `should fix`: approve after fixes. Nothing kept: approve. Use "do not merge" only when the approach itself is wrong.
 
